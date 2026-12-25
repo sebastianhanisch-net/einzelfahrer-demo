@@ -20,7 +20,7 @@ Antwort („Einzelfahrer füllen die Lücken, alle gewinnen“) nicht stimmt.
 
 Die Zahlen unten stammen aus dem Code dieser Demo (gefrorene Messreihen mit Erzeuger und `--check`), nicht aus der Planung. Abweichungen der gebauten Demo vom Plan:
 
-* **Die Wachstumsprobe des Laufs ist schwächer als die exakte Grenze.** Die eigene Probe (Schlange im letzten Viertel über 1,5-mal dem dritten Viertel plus 2 Sitze) erkennt bei Last 90 % von 99 Instanzen
+* **Die Wachstumsprobe des Laufs ist schwächer als die exakte Grenze.** Die eigene Probe (Schlange im letzten Viertel über 1,5-mal dem dritten Viertel plus 2·S Personen, S = Sitze je Fahrzeug) erkennt bei Last 90 % von 99 Instanzen
   über der exakten Grenze von R1 nur 10 (R3: 6 von 37), weil ein gleichmäßiges Wachstum das Verhältnis 1,5 nicht erreicht. Für Aussagen über Stabilität gilt deshalb die exakte Grenze; die App zeigt
   zusätzlich den **Zuwachs** der Schlange je Takt, der über der Grenze bei R1 gleich (Last minus Grenze) mal Sitze ist; bei R3 ist er um den Personenanteil der Einzelfahrer-Schlange kleiner, weil nur die Hauptschlange wächst.
 * **Vergleiche nur unter den Grenzen.** Mittelwerte einer Schlange, die über ihrer Grenze liegt, hängen von der Laufzeit ab; die Demo vergleicht nur Läufe, deren Last mindestens 5 % (relativ) unter der kleineren der beiden exakten Grenzen liegt.
@@ -54,7 +54,7 @@ Dagegen ist **R4 gegen R2 kein Satz**, und für die Alleinreisenden der Einzelfa
 | **R4** R2 plus Einzelfahrer-Schlange | wie R3, aber die Hauptschlange füllt Lücken | die Alleinreisenden der Einzelfahrer-Schlange |
 | **Fenster D** | wie R2, aber das Personal sieht nur die ersten D wartenden Gruppen (D = 1 ist R1, D unendlich ist R2) | wer weiter hinten steht als D |
 
-Alle Regeln sehen **dieselben Ankünfte** (gepaarte Vergleiche). Je Lauf 30 000 Takte, davon die ersten 3 000 als Einschwingzeit und die letzten 2 000 nicht gewertet (dort sind Ankünfte noch nicht abgefahren);
+Alle Regeln sehen **dieselben Ankünfte** (gepaarte Vergleiche). Je Lauf 30 000 Takte (im Pfadvergleich 20 000), davon die ersten 3 000 als Einschwingzeit und die letzten 2 000 nicht gewertet (dort sind Ankünfte noch nicht abgefahren);
 die Wartezeit wird in 8 Zeitpaketen gemittelt, der **Standardfehler** ist die Streuung der Paketmittel geteilt durch die Wurzel aus 8, bei Vergleichen die der gepaarten Differenz. „Länger“ heißt:
 mehr als 3 Standardfehler und mehr als 5 %. Die **gefrorenen Messreihen** (`data/`) sind 260 Zufallsinstanzen (Sitze 6 bis 24, Gruppenmischungen und σ gezogen) bei den Lasten 60, 75 und 90 %
 (Raster), 2000 Zufallsinstanzen für die exakten Grenzen, 200 für die Dauerandrang-Probe von First Fit, je 40 Instanzen unter den Grenzen für das Fenster D, 30 für den Pfadvergleich und 24 bzw. 40 für das
@@ -84,7 +84,7 @@ Jede Zahl der Tabelle steht in `tests/test_claims.py`; die Zahlen sind Häufigke
 * **Die Prozentzahlen hängen an der Instanzverteilung und an der Zähleinheit.** Die Messreihe zieht 260 Zufallsinstanzen (Sitze 6 bis 24, größte Gruppe 4 bis 8, Anteil der Alleinreisenden 0,10 bis 0,40, Anteil der Paare 0,25 bis 0,50, Anteil σ der Einzelfahrer 0,5 oder 1) und liest Häufigkeiten über diese Instanzen, keine Wahrscheinlichkeiten und keine Häufigkeiten in echten Parks. Dieselben 260 Instanzen geben für Alleinreisende unter R4 gegen R2 bei Last 75 % im Median 144 % (stetig) bzw. 301 % (Takt) der Wartezeit unter R2.
 * **Vergleiche gelten nur unter den Grenzen.** Bei nomineller Last 90 % liegt R1 in 99 von 260 Instanzen über seiner exakten Grenze (R3: 37); die Wachstumsprobe des Laufs erkennt davon nur 10 bzw. 6. Ausgewertet werden deshalb nur Instanzen, deren Last mindestens 5 % (relativ) unter der kleineren der beiden Grenzen liegt: bei Last 90 % sind das 56 von 260.
 * **Die Einzelfahrer-Schlange verkürzt die Wartezeit der Alleinreisenden nicht verlässlich.** Unter den Grenzen warten Alleinreisende unter R3 bei Last 60 % in 67 von 260 Instanzen länger als unter R1 und in 69 kürzer (Median 102 %, stetig), bei Last 75 % in 88 von 260 länger und in 134 kürzer, bei Last 90 % (nur 56 Instanzen unter den Grenzen) in 42 länger und in 6 kürzer. Besonders deutlich ist der Gewinn dort, wo R1 über seiner Grenze liegt: in den 99 Instanzen bei Last 90 % warten Alleinreisende unter R3 in 99 kürzer (Median 1 % der Wartezeit unter R1); dort wächst die Wartezeit unter R1 mit der Laufzeit (exakte Grenze), und das gemessene Mittel ist kein gültiger Vergleichswert. In 37 dieser Instanzen liegt auch R3 über seiner Grenze, dort gilt das ebenso für R3.
-* **R4 gegen R2 ist kein Satz.** Im Pfadvergleich bei gleichen Ankünften (Last 75 %, 30 Instanzen) fahren unter R4 im Mittel 0,75 % der Personen in Gruppen später ab als unter R2 (höchstens 2,09 % in einer Instanz).
+* **R4 gegen R2 ist kein Satz.** Im Pfadvergleich bei gleichen Ankünften (Last 75 %, 30 Instanzen) fahren unter R4 im Mittel 0,75 % der Gruppen ab 2 Personen später ab als unter R2 (höchstens 2,09 % in einer Instanz).
 * **S1 und S2 gelten für das Fahrzeug im Takt**, nicht für ein Modell, in dem Plätze einzeln frei werden (Reiter 3).
 * **Für R2 und R4 gibt es keine exakte Grenze.** Die Dauerandrang-Probe von First Fit (200 Instanzen) lässt im Mittel 0,006 Sitze je Fahrzeug leer, höchstens 0,19 (endliche Schlange von 4 S + 10 Gruppen); in 26 Instanzen sind es mehr als 0,01 Sitze. Das ist keine Grenze, nur eine Probe.
 * **Die Wahl der Schlange ist fest** (Anteil σ), nicht nach der Wartezeit; ein Spiel, in dem Besucher die kürzere Schlange wählen, ist nicht gerechnet. Auch keine Abfahrt nach Zeit oder Füllstand, keine Trennung von Gruppen, keine Laufwege.
@@ -165,12 +165,12 @@ Jede Zahl der Tabelle steht in `tests/test_claims.py`; die Zahlen sind Häufigke
 
 | Quelle | Gelesen | Verwendet für |
 |---|---|---|
-| Next Fit und First Fit (Packen in Behälter), Lehrbuchstoff | kein Original gelesen | Namen der Regeln; die Demo `online-packen-demo` zeigt sie ohne Wartezeit |
-| Einzelfahrer-Schlangen (englisch single-rider line) | Planung: ein Wikipedia-Artikel „Single rider“ ohne belastbare Zahlen, ein Patent als Verfahrensbeschreibung, ein Abstract (Volltext nicht gelesen) | nur der Begriff; keine Zahl der Demo stammt daraus |
+| Next Fit und First Fit (Packen in Behälter) | keine Quelle verwendet | Namen der Regeln; die Demo `online-packen-demo` zeigt sie ohne Wartezeit |
+| Einzelfahrer-Schlangen (englisch single-rider line) | keine Quelle verwendet | nur der Begriff; keine Zahl der Demo stammt aus einer Quelle |
 | Sätze S1 und S2, Grenzen ρ₁ und ρ₃, das Gegenmodell | eigene Herleitung und eigene Messung, **kein** Literaturwert | alle Sätze und Zahlen der Demo |
 
 Eine Aussage der Art „Einzelfahrer füllen 80 % der leeren Sitze“ steht hier nirgends und wird nicht gestützt. Ob die Sätze in der Literatur stehen, wurde nicht gesucht; es wird keine Neuheit behauptet.
-Literaturwert-Tests gibt es nicht (keine Quelle mit einem Wert zu genau diesem Modell im Volltext); das ist offen.
+Literaturwert-Tests gibt es nicht (keine Quelle verwendet, die einen Wert zu genau diesem Modell nennt); das ist offen.
 
 ## Lokal ausführen
 

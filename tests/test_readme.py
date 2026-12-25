@@ -83,7 +83,8 @@ def test_nachbardemos_sind_abgegrenzt_in_readme_und_app():
 
 def test_quellen_mit_lesestufe_und_ohne_unbelegte_behauptung():
     quellen = README.split("## Quellen", 1)[1].split("\n## ", 1)[0]
-    assert "kein Original gelesen" in quellen and "Volltext nicht gelesen" in quellen and "kein** Literaturwert" in quellen
+    assert quellen.count("keine Quelle verwendet |") == 2 and "kein** Literaturwert" in quellen
+    assert "Abstract" not in quellen and "Abstract" not in T.QUELLEN      # nichts, das nur aus einer Zusammenfassung bekannt ist
     assert "nirgends und wird nicht gestützt" in quellen and "Einzelfahrer füllen 80 % der leeren Sitze" in quellen
     # die Aussage selbst steht nur als ausdrücklich nicht gestützt da
     for text in (README, APP, T.QUELLEN):

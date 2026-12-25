@@ -114,7 +114,7 @@ def simulate_fenster(sitze: int, ank: Ankuenfte, d: int | None):
 
 
 def waechst(qpers: np.ndarray, warm: int, sitze: int) -> bool:
-    """Die Schlange wächst im Lauf: Mittel im letzten Viertel über 1,5-mal dem Mittel im dritten Viertel plus 2 Sitzen. Das ist ein Hinweis aus dem Lauf, kein Beweis
+    """Die Schlange wächst im Lauf: Mittel im letzten Viertel über 1,5-mal dem Mittel im dritten Viertel plus zweimal der Sitzzahl S. Das ist ein Hinweis aus dem Lauf, kein Beweis
     (die exakte Grenze steht in ezf_exakt.grenzen)."""
     n = len(qpers) - warm
     q3 = float(qpers[warm + n // 2: warm + 3 * n // 4].mean())

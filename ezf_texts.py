@@ -42,7 +42,7 @@ zeigte die Wachstumsprobe des Laufs, die für einen Beweis zu schwach ist, bei k
 """
 
 SIM_TEXT = """
-Je Lauf 30 000 Takte (die ersten 3 000 als Einschwingzeit und die letzten 2 000 nicht gewertet). Je Takt kommen Poisson-verteilt viele Gruppen an, ihre Ankunftszeit liegt gleichverteilt im Takt; die
+Je Lauf 30 000 Takte, im gefrorenen Pfadvergleich 20 000 (die ersten 3 000 als Einschwingzeit und die letzten 2 000 nicht gewertet). Je Takt kommen Poisson-verteilt viele Gruppen an, ihre Ankunftszeit liegt gleichverteilt im Takt; die
 vier Regeln sehen **dieselben Ankünfte** (gepaarte Vergleiche). Die Zufallszahlen kommen aus SplitMix64 (plattformfest). Die Wartezeit wird in acht Zeitpaketen gemittelt; der **Standardfehler**
 ist die Streuung der Paketmittel geteilt durch die Wurzel aus acht, bei Vergleichen die der gepaarten Differenz. „Länger“ heißt: mehr als 3 Standardfehler und mehr als 5 %.
 **Zähleinheiten:** „Takt“ = Abfahrtstakt minus Ankunftstakt; „stetig“ = Ende des Abfahrtstakts minus Ankunftszeit, das ist die Taktzahl plus (1 − u) mit der Ankunftszeit u im Takt. Die Differenz der
@@ -53,9 +53,8 @@ FORMEL_HINWEIS = ("Das ist eine **Skizze des Ablaufs**, kein Optimierungsmodell:
                   "Programm (siehe Tabelle im Methodenvergleich) und die Messgrößen der Simulation (Mittel über Zeitpakete).")
 
 QUELLEN = """
-* **Next Fit und First Fit** (Packen in Behälter) sind Lehrbuchstoff; die Demo `online-packen-demo` zeigt sie ohne Wartezeit. Hier wurde kein Original gelesen.
-* **Einzelfahrer-Schlangen:** Zu ihnen wurde keine Quelle mit Zahlen gefunden (laut Planung nur ein Wikipedia-Artikel „Single rider“ ohne belastbare Zahlen, ein Patent als Verfahrensbeschreibung und ein
-  Abstract, dessen Volltext nicht gelesen wurde). Die Sätze und Zahlen der Demo sind eigene Herleitungen und eigene Messungen. **Eine Aussage der Art „Einzelfahrer füllen 80 % der leeren Sitze“ steht hier
+* **Next Fit und First Fit** sind Namen von Regeln für das Packen in Behälter; die Demo `online-packen-demo` zeigt sie ohne Wartezeit.
+* **Einzelfahrer-Schlangen:** Die Demo stützt sich auf keine Quelle über echte Anlagen und nennt keine Zahl daraus. Die Sätze und Zahlen der Demo sind eigene Herleitungen und eigene Messungen. **Eine Aussage der Art „Einzelfahrer füllen 80 % der leeren Sitze“ steht hier
   nirgends und wird nicht gestützt.**
 * **Neuheit:** Es wird nicht behauptet, dass etwas hier neu wäre; ob die Sätze in der Literatur stehen, wurde nicht gesucht.
 """
@@ -99,7 +98,7 @@ def grenzen_punkte(k) -> list[str]:
         f"(Median {z(r60['q'][1], 0)} %, stetig), bei Last 75 % in {r75['a_laenger']} von {r75['n']} länger und in {r75['b_laenger']} kürzer, bei Last 90 % (nur {r90['n']} Instanzen unter den Grenzen) in {r90['a_laenger']} länger und in {r90['b_laenger']} kürzer. "
         f"Besonders deutlich ist der Gewinn dort, wo R1 über seiner Grenze liegt: in den {ui['n']} Instanzen bei Last 90 % warten Alleinreisende unter R3 in {ui['kuerzer']} kürzer (Median {z(ui['median'], 0)} % der Wartezeit unter R1); dort wächst die Wartezeit unter R1 mit der Laufzeit (exakte Grenze), und das gemessene Mittel ist kein gültiger Vergleichswert. "
         f"In {th3} dieser Instanzen liegt auch R3 über seiner Grenze, dort gilt das ebenso für R3.",
-        f"**R4 gegen R2 ist kein Satz.** Im Pfadvergleich bei gleichen Ankünften (Last 75 %, {pf['n']} Instanzen) fahren unter R4 im Mittel {z(100 * pf['spaet_mittel'], 2)} % der Personen in Gruppen später ab als unter R2 "
+        f"**R4 gegen R2 ist kein Satz.** Im Pfadvergleich bei gleichen Ankünften (Last 75 %, {pf['n']} Instanzen) fahren unter R4 im Mittel {z(100 * pf['spaet_mittel'], 2)} % der Gruppen ab 2 Personen später ab als unter R2 "
         f"(höchstens {z(100 * pf['spaet_max'], 2)} % in einer Instanz).",
         "**S1 und S2 gelten für das Fahrzeug im Takt**, nicht für ein Modell, in dem Plätze einzeln frei werden (Reiter 3).",
         f"**Für R2 und R4 gibt es keine exakte Grenze.** Die Dauerandrang-Probe von First Fit ({ff['n']} Instanzen) lässt im Mittel {z(ff['mittel'], 3)} Sitze je Fahrzeug leer, höchstens {z(ff['max'], 2)} (endliche Schlange von "
