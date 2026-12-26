@@ -74,6 +74,19 @@ with st.container(key="kopf"):
     st.title("🎢 Einzelfahrer: Wer wartet, wenn Lücken gefüllt werden?")
 st.markdown(T.EINLEITUNG)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/einzelfahrer-in-der-schlange-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Fahrzeug fährt in gleichen Abständen ab, ob voll oder nicht. Gruppen wollen zusammen fahren, und manchmal passt die nächste nicht mehr in die freien Sitze. Dann kann das Personal eine spätere, kleinere Gruppe vorziehen (Lücken füllen), oder Alleinreisende warten in einer eigenen Schlange und füllen nur die Restsitze.
+
+Lücken füllen verzögert im Fahrzeug bei gleichen Ankünften keine Gruppe. Mit einer eigenen Schlange für Alleinreisende verkraftet das Laden der Reihe nach etwas mehr Andrang, bevor die Warteschlange immer länger wird. Für die Alleinreisenden selbst ist sie aber kein sicherer Vorteil, denn sie bekommen nur Sitze, die die anderen übrig lassen. Alles beruht auf erfundenen Annahmen und sagt nichts über echte Anlagen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/einzelfahrer-in-der-schlange-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
 P.load_permalink_settings()
@@ -316,6 +329,26 @@ with st.expander("🚧 Annahmen, Grenzen und bekannte Probleme"):
     st.markdown(T.QUELLEN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/einzelfahrer-in-der-schlange-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Sitzzahl $S$, die Verteilung $p_g$ der Gruppengrößen, die Last $\rho$ und der Anteil $\sigma$ der Alleinreisenden mit eigener Schlange. Gesucht sind die mittlere Wartezeit unter jeder Regel und die Grenzen der Last.
+
+| Symbol | Bedeutung |
+|---|---|
+| $S$ | Sitze des Fahrzeugs, das in jedem Takt als Ganzes abfährt |
+| $p_g$, $\bar g$ | Wahrscheinlichkeit einer Gruppe der Größe $g$ und mittlere Gruppengröße |
+| $\lambda$, $\rho$ | ankommende Gruppen je Takt und Last (Personen je Takt geteilt durch $S$) |
+| $\sigma$ | Anteil der Alleinreisenden, die die Einzelfahrer-Schlange wählen |
+| $c$, $\pi_c$ | Größe der ersten Gruppe des nächsten Fahrzeugs bei Dauerandrang und ihre stationäre Wahrscheinlichkeit |
+| $e$ | erwartete leere Sitze je Fahrzeug bei Dauerandrang |
+| $n_m$, $w_m$ | Gruppen je Fahrzeug auf der Verteilung der Hauptschlange; Anteil der Gruppen in der Hauptschlange |
+| $\rho_1$, $\rho_3$ | Grenze der Last der Regel „der Reihe nach“ ohne bzw. mit Einzelfahrer-Schlange |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/einzelfahrer-in-der-schlange-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind die Sitzzahl $S$, die Verteilung $p_g$ der Gruppengrößen und die Last $\rho$. Gesucht sind die mittlere Wartezeit je Klasse unter jeder Regel und die Grenzen der Last.
